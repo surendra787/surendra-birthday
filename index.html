@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surendra's Birthday Login 🎉</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .box {
+            background: white;
+            padding: 25px;
+            width: 90%;
+            max-width: 320px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        h2 {
+            color: #ff4081;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+        
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 25px;
+            background: #ff4081;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        button:hover {
+            background: #e73370;
+        }
+        
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>🎉 Surendra’s Birthday 🎉</h2>
+        <p>Enter your name to continue</p>
+
+        <input type="text" id="name" placeholder="Name">
+        <button onclick="login()">Enter Invitation</button>
+
+        <p class="error" id="error"></p>
+    </div>
+
+    <script>
+        function login() {
+            const name = document.getElementById("name").value.toLowerCase().trim();
+
+            // ✅ ALLOWED NAMES
+            const allowedNames = [
+                "satya",
+                "surendra"
+            ];
+
+            if (allowedNames.includes(name)) {
+                window.location.href = "invitation.html";
+            } else {
+                document.getElementById("error").innerText =
+                    "Sorry! Invitation only for special people 💖";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
